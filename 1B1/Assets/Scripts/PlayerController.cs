@@ -1,7 +1,8 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using System.Collections;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class PlayerController : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public class PlayerController : MonoBehaviour
 
     private float originalSpeed;
     private float originalJumpForce;
+    private float score;
 
     private void Awake()
     {
@@ -70,6 +72,8 @@ public class PlayerController : MonoBehaviour
 
         if (collision.CompareTag("Finish"))
         {
+            StageResultSaver.SaveStage(SceneManager.GetActiveScene().buildIndex, (int)score);
+
             collision.GetComponent<LevelObject>().MoveToNextLevel();
         }
 
@@ -84,18 +88,21 @@ public class PlayerController : MonoBehaviour
 
         if (collision.CompareTag("Spped"))
         {
+            score += 10;
             StartCoroutine(SpeedUpRoutine());
             Destroy(collision.gameObject);
         }
 
         if (collision.CompareTag("jump"))
         {
+            score += 20;
             StartCoroutine(JumpUpRoutine());
             Destroy(collision.gameObject);
         }
 
         if (collision.CompareTag("qjtjt"))
         {
+            score += 40;
             StartCoroutine(PowerUpRoutine());
             Destroy(collision.gameObject);
         }
